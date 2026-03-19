@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Enroll Student - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold">📋 Enroll Student in Course</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="student">Select Student</label>
+                        <select class="form-control" id="student" name="student" required>
+                            <option value="">-- Select a Student --</option>
+                            {% for student in students %}
+                                <option value="{{ student.id }}">
+                                    {{ student.user.first_name }} {{ student.user.last_name }} (ID: {{ student.student_id }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="course">Select Course</label>
+                        <select class="form-control" id="course" name="course" required>
+                            <option value="">-- Select a Course --</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">
+                                    {{ course.code }} - {{ course.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Enroll Student</button>
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <h5>Available Courses</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Teacher</th>
+                                <th>Semester</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                                <tr>
+                                    <td><strong>{{ course.code }}</strong></td>
+                                    <td>{{ course.name }}</td>
+                                    <td>
+                                        {% if course.teacher %}
+                                            {{ course.teacher.user.first_name }} {{ course.teacher.user.last_name }}
+                                        {% else %}
+                                            <span class="text-muted">Unassigned</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ course.semester }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

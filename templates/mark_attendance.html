@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Mark Attendance - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold">✅ Mark Attendance</h2>
+        <p class="text-muted">Session: {{ session.course.code }} - {{ session.date|date:"M d, Y" }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <div id="reader"></div>
+                <div id="result" class="mt-4"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.4/html5-qrcode.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const html5QrcodeScanner = new Html5QrcodeScanner(
+        'reader',
+        {
+            fps: 10,
+            qrbox: {width: 250, height: 250}
+        },
+        false
+    );
+
+    html5QrcodeScanner.render(onScanSuccess, onScanError);
+
+    function onScanSuccess(decodedText, decodedResult) {
+        console.log(`Code matched`, decodedText, decodedResult);
+        
+        // Send the QR data to the server
+        fetch('', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: 'qr_data=' + encodeURIComponent(decodedText)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = '<div class="alert alert-success">' + data.message + '</div>';
+                setTimeout(() => {
+                    html5QrcodeScanner.resume();
+                }, 2000);
+            } else {
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+                html5QrcodeScanner.resume();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            html5QrcodeScanner.resume();
+        });
+
+        html5QrcodeScanner.pause();
+    }
+
+    function onScanError(errorMessage) {
+        // Handle errors here
+    }
+});
+</script>
+{% endblock %}

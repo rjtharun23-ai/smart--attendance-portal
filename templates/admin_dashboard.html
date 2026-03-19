@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="fw-bold">⚙️ Admin Dashboard</h1>
+        <p class="text-muted">Manage students, teachers, courses, and schedules</p>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a href="{% url 'admin_add_student' %}" class="btn btn-primary me-2">
+            <i class="bi bi-person-plus"></i> Add Student
+        </a>
+        <a href="{% url 'add_course' %}" class="btn btn-primary me-2">
+            <i class="bi bi-book-plus"></i> Add Course
+        </a>
+        <a href="{% url 'enroll_student' %}" class="btn btn-primary">
+            <i class="bi bi-link-45deg"></i> Enroll Student in Course
+        </a>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="dashboard-card text-center">
+            <h4 class="text-primary mb-2">👥</h4>
+            <h3 class="fw-bold">{{ students_count }}</h3>
+            <p class="text-muted">Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="dashboard-card text-center">
+            <h4 class="text-success mb-2">👨‍🏫</h4>
+            <h3 class="fw-bold">{{ teachers_count }}</h3>
+            <p class="text-muted">Total Teachers</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="dashboard-card text-center">
+            <h4 class="text-warning mb-2">📚</h4>
+            <h3 class="fw-bold">{{ courses_count }}</h3>
+            <p class="text-muted">Total Courses</p>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="dashboard-card text-center">
+            <h4 class="text-info mb-2">📋</h4>
+            <h3 class="fw-bold">{{ enrollments_count }}</h3>
+            <p class="text-muted">Total Enrollments</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Students -->
+    <div class="col-md-6 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">👥 Recent Students</h3>
+            {% if students %}
+                <div class="list-group">
+                    {% for student in students %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ student.user.first_name }} {{ student.user.last_name }}</h6>
+                                <small class="text-muted">ID: {{ student.student_id }}</small>
+                            </div>
+                            <p class="mb-1 text-muted small">{{ student.user.email }}</p>
+                            <small class="text-muted">Enrollment: {{ student.enrollment_number }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+                <a href="#" class="btn btn-sm btn-outline-primary mt-3">View All Students</a>
+            {% else %}
+                <p class="text-muted">No students added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Teachers List -->
+    <div class="col-md-6 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">👨‍🏫 Teachers</h3>
+            {% if teachers %}
+                <div class="list-group">
+                    {% for teacher in teachers %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Dr. {{ teacher.user.first_name }} {{ teacher.user.last_name }}</h6>
+                                <small class="text-muted">{{ teacher.department }}</small>
+                            </div>
+                            <p class="mb-1 text-muted small">{{ teacher.user.email }}</p>
+                            <small class="text-muted">Employee ID: {{ teacher.employee_id }}</small>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No teachers added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Courses -->
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">📚 All Courses</h3>
+            {% if courses %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Course Name</th>
+                                <th>Teacher</th>
+                                <th>Semester</th>
+                                <th>Credits</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                                <tr>
+                                    <td><strong>{{ course.code }}</strong></td>
+                                    <td>{{ course.name }}</td>
+                                    <td>
+                                        {% if course.teacher %}
+                                            {{ course.teacher.user.first_name }} {{ course.teacher.user.last_name }}
+                                        {% else %}
+                                            <span class="text-muted">Unassigned</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ course.semester }}</td>
+                                    <td>{{ course.credits }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No courses added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .dashboard-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+    .list-group-item {
+        border-left: 4px solid #667eea;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+    .table {
+        margin-bottom: 0;
+    }
+    .table tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+</style>
+{% endblock %}

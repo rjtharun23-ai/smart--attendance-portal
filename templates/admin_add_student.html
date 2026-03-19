@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold">👥 Add New Student</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+                    
+                    <h5 class="mb-3">Account Information</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.username.id_for_label }}">Username</label>
+                            {{ user_form.username }}
+                            {% if user_form.username.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.email.id_for_label }}">Email</label>
+                            {{ user_form.email }}
+                            {% if user_form.email.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.first_name.id_for_label }}">First Name</label>
+                            {{ user_form.first_name }}
+                            {% if user_form.first_name.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.first_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.last_name.id_for_label }}">Last Name</label>
+                            {{ user_form.last_name }}
+                            {% if user_form.last_name.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.last_name.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.password1.id_for_label }}">Password</label>
+                            {{ user_form.password1 }}
+                            {% if user_form.password1.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.password1.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ user_form.password2.id_for_label }}">Confirm Password</label>
+                            {{ user_form.password2 }}
+                            {% if user_form.password2.errors %}
+                                <div class="invalid-feedback d-block">{{ user_form.password2.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Student Information</h5>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ student_form.student_id.id_for_label }}">Student ID</label>
+                            {{ student_form.student_id }}
+                            {% if student_form.student_id.errors %}
+                                <div class="invalid-feedback d-block">{{ student_form.student_id.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="{{ student_form.enrollment_number.id_for_label }}">Enrollment Number</label>
+                            {{ student_form.enrollment_number }}
+                            {% if student_form.enrollment_number.errors %}
+                                <div class="invalid-feedback d-block">{{ student_form.enrollment_number.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ student_form.phone.id_for_label }}">Phone</label>
+                        {{ student_form.phone }}
+                        {% if student_form.phone.errors %}
+                            <div class="invalid-feedback d-block">{{ student_form.phone.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ student_form.date_of_birth.id_for_label }}">Date of Birth</label>
+                        {{ student_form.date_of_birth }}
+                        {% if student_form.date_of_birth.errors %}
+                            <div class="invalid-feedback d-block">{{ student_form.date_of_birth.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ student_form.address.id_for_label }}">Address</label>
+                        {{ student_form.address }}
+                        {% if student_form.address.errors %}
+                            <div class="invalid-feedback d-block">{{ student_form.address.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ student_form.photo.id_for_label }}">Photo</label>
+                        {{ student_form.photo }}
+                        {% if student_form.photo.errors %}
+                            <div class="invalid-feedback d-block">{{ student_form.photo.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

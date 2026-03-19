@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}QR Code for Attendance - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold">🎯 Mark Your Attendance</h2>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow mb-4">
+            <div class="card-body p-4 text-center">
+                <div class="alert alert-info">
+                    <strong>⏰ Important:</strong> This QR code is valid for this attendance session only. 
+                    Show this code to be scanned by your instructor.
+                </div>
+
+                <h4 class="mb-3">{{ session.course.code }} - {{ session.date|date:"M d, Y" }}</h4>
+                <p class="text-muted">Session Time: {{ session.start_time|time:"H:i" }} - {{ session.end_time|time:"H:i" }}</p>
+
+                {% if qr_code.qr_code %}
+                    <div class="mt-4 mb-4">
+                        <img src="{{ qr_code.qr_code.url }}" alt="QR Code" class="img-fluid" style="max-width: 400px; border-radius: 10px;">
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning">
+                        QR code is being generated. Please refresh the page.
+                    </div>
+                {% endif %}
+
+                <!-- Display student info -->
+                <div class="card bg-light mt-4">
+                    <div class="card-body">
+                        <h6>Your Information</h6>
+                        <p class="mb-2">
+                            <strong>Name:</strong> {{ student.user.first_name }} {{ student.user.last_name }}
+                        </p>
+                        <p class="mb-2">
+                            <strong>Student ID:</strong> {{ student.student_id }}
+                        </p>
+                        <p class="mb-0">
+                            <strong>Enrollment:</strong> {{ student.enrollment_number }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'student_dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-0 shadow">
+            <div class="card-body p-4">
+                <h5>📋 Instructions</h5>
+                <ol>
+                    <li>Make sure you are in the correct classroom for {{ session.course.code }}</li>
+                    <li>Inform your instructor that you have your QR code ready</li>
+                    <li>Your attendance will be marked automatically when the QR code is scanned</li>
+                    <li>This QR code will expire after the class session ends at {{ session.end_time|time:"H:i" }}</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

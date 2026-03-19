@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard - Attendance Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="fw-bold">👨‍🏫 Teacher Dashboard</h1>
+        <p class="text-muted">Welcome, Dr. {{ user.first_name|default:user.username }}</p>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a href="{% url 'add_instruction' %}" class="btn btn-primary me-2">
+            <i class="bi bi-plus-circle"></i> Add Instruction
+        </a>
+        <a href="{% url 'add_schedule' %}" class="btn btn-primary me-2">
+            <i class="bi bi-calendar-plus"></i> Add Class Schedule
+        </a>
+        <a href="{% url 'create_session' %}" class="btn btn-primary">
+            <i class="bi bi-play-circle"></i> Create Attendance Session
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- My Courses -->
+    <div class="col-md-12 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">📚 My Courses</h3>
+            {% if courses %}
+                <div class="row">
+                    {% for course in courses %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-left-success">
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ course.code }}</h5>
+                                    <p class="card-text">{{ course.name }}</p>
+                                    <p class="card-text text-muted small">{{ course.description }}</p>
+                                    <small>
+                                        <strong>Semester:</strong> {{ course.semester }}<br>
+                                        <strong>Credits:</strong> {{ course.credits }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No courses assigned yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Class Schedule -->
+    <div class="col-md-6 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">📅 Class Schedule</h3>
+            {% if schedules %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Room</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for schedule in schedules %}
+                                <tr>
+                                    <td><strong>{{ schedule.course.code }}</strong></td>
+                                    <td>{{ schedule.day }}</td>
+                                    <td>{{ schedule.start_time|time:"H:i" }}-{{ schedule.end_time|time:"H:i" }}</td>
+                                    <td>{{ schedule.room }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No schedules added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-md-6 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">📊 Quick Stats</h3>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <h4 class="text-primary">{{ courses.count }}</h4>
+                        <p class="text-muted small">Total Courses</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="text-center p-3 bg-light rounded">
+                        <h4 class="text-success">{{ instructions.count }}</h4>
+                        <p class="text-muted small">Instructions Posted</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Instructions -->
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="dashboard-card">
+            <h3 class="mb-3">📝 Recent Instructions</h3>
+            {% if instructions %}
+                <div class="list-group">
+                    {% for instruction in instructions|slice:":5" %}
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">{{ instruction.title }}</h6>
+                                    <p class="mb-1 text-muted">{{ instruction.course.code }} - {{ instruction.description }}</p>
+                                    <small class="text-muted">{{ instruction.created_at|date:"M d, Y H:i" }}</small>
+                                </div>
+                                <span class="badge bg-info">{{ instruction.course.code }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No instructions posted yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-left-success {
+        border-left: 4px solid #28a745;
+    }
+    .card {
+        border: none;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .list-group-item {
+        border-left: 4px solid #667eea;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+</style>
+{% endblock %}
